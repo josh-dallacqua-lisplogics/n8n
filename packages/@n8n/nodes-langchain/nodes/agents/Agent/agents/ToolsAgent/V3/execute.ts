@@ -219,6 +219,15 @@ async function processEventStream(
 					}
 				}
 				break;
+			case 'on_tool_start':
+				if (returnIntermediateSteps && event.data) {
+					ctx.sendChunk(
+						'tool_call',
+						itemIndex,
+						`Calling tool: ${event.name} with input: ${event.data.input.input || '(no input)'}`,
+					);
+				}
+				break;
 			case 'on_tool_end':
 				// Capture tool execution results and match with action
 				if (returnIntermediateSteps && event.data && agentResult.intermediateSteps!.length > 0) {
